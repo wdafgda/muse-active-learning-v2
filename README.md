@@ -1,0 +1,41 @@
+# Muse 主动学习 Skill
+
+让 Muse 遇到不会的事时主动去学，而不是直接说做不到：先查记忆，没有适用方法就按需搜索，说明推荐理由和限制，经你确认后试用，验收满意才记进方法库。同一方法用满 5 次、改进过 2 次后，Muse 会提议升级为独立 skill，等你批准再处理。
+
+## 和原版的区别
+
+本仓库在 [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning) 的思路上重做，补了三件原版没有的事：
+
+1. **验收清单**：交付物亲自打开/运行验证、证据齐全、偏差明说、同一修法失败两次就停。没有验收，不算学会。
+2. **遗忘规则**：错方法连条目带衍生记录一起删；按来源隔离记录，要求不记忆的对话整包不写入；纠正后旧说法被明确取代，不冒充现状。
+3. **评价外部项目的标准**：功能是否齐全、是否真能免费/自托管、数据是否过第三方、维护是否活跃——先判断再推荐，不看星数下单。
+
+## 安装
+
+1. 把 `skills/muse-active-learning/` 整个文件夹复制到 Muse 的 skills 目录。
+2. 把 `skills/muse-active-learning/templates/AGENTS-snippet.md` 的内容加进全局的 `AGENTS.md`。
+3. （可选）如果 `memory/方法.md` 尚不存在，把 `skills/muse-active-learning/templates/方法.md` 复制到 `memory/方法.md`，作为方法库的起点。
+
+也可以直接把本仓库链接发给 Muse，让它自己安装：
+
+> 请安装这个 skill：https://github.com/wdafgda/muse-active-learning-v2 ，并把 AGENTS-snippet.md 的规则写进全局 AGENTS.md
+
+## 目录结构
+
+```
+skills/muse-active-learning/
+├── SKILL.md                 # skill 本体：流程、验收清单、遗忘规则、升级条件
+└── templates/
+    ├── AGENTS-snippet.md    # 加进 AGENTS.md 的强制路由规则
+    └── 方法.md               # 记忆方法库模板
+examples/
+└── 方法库示例.md             # 一条填好的方法记录长什么样
+```
+
+## 致谢
+
+思路来自 @HoneyBiu 的文章《让 Muse 学会主动性学习》，原版 skill 见 shuo4476-ship-it/muse-active-learning。验收与遗忘部分参考了 Cognee 等记忆框架的 forget 设计。
+
+## License
+
+MIT
